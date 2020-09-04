@@ -1,17 +1,17 @@
 # Node.js
 - Node.js is a JS runtime built on chromes V8 JS engine
 
-# Installation
+## Installation
 - https://nodejs.org/en/
 
-# Test
+## Test
 ```
 node -v
 node
 ```
-This will open the REPL(Read-Eval-Print-Loop) mode.
+This will open the REPL(Read-Eval-Print-Loop) mode. Execute code as you write and a great playground.
 
-# JS on Server
+## JS on Server
 
 Client(browser) -> request -> server(input validation, authentication, business logic, db access etc) -> response(e.g. html, css, js, assets etc) -> client
 
