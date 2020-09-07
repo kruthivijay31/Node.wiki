@@ -27,7 +27,7 @@ JS file -> parsed(lexical analysis- breaks the code into tokens) -> create AST(a
   - The compiler may start slow due to translation but this helps with the issue that the interpreter has when the compiler compiles the repetitive code it replaces the code with the actual expected value and this is called optimization.
 
 Since the interpreter is quick to start but takes time for execution without optimization and the compiler takes time to start but executes faster, the best of both the worlds were combined to form **JIT compiler**(Just in time)
-
+> Byte code is not executable hence need an engine e.g. JS or VM e.g. JVM to run this bytecode
 
 
 ## Var, Let, Const
