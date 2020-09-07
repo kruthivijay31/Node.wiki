@@ -11,7 +11,10 @@
 ### V8 Engine Working
 
 ```
-JS file -> parsed(lexical analysis- breaks the code into tokens) -> create AST(abstract syntax tree) -> interpreter(called as ignition - spits bytecode, used by browser) -> Profiler(monitor - watches code for optimization) -> compiler(JIT, as app is running takes the code to optimize) -> optimized machine code(replaces parts of bytecode with machine code for faster execution)
+JS file -> parsed(lexical analysis- breaks the code into tokens) -> create AST(abstract syntax tree) 
+-> interpreter(called as ignition - spits bytecode, used by browser) -> Profiler(monitor - watches code for optimization) 
+-> compiler(JIT, as app is running takes the code to optimize) 
+-> optimized machine code(replaces parts of bytecode with machine code for faster execution)
 ```
 > [AST explorer](https://astexplorer.net/)
 - **Interpreter** 
