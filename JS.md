@@ -1,5 +1,5 @@
 # JS
-- Dynamic, OO, [single-threaded](https://dev.to/steelvoltage/if-javascript-is-single-threaded-how-is-it-asynchronous-56gd#:~:text=Javascript%20is%20a%20single%20threaded,times%20that%20can%20be%20harmful.) language, interpreted language
+- Dynamic, OO, [single-threaded](https://dev.to/steelvoltage/if-javascript-is-single-threaded-how-is-it-asynchronous-56gd#:~:text=Javascript%20is%20a%20single%20threaded,times%20that%20can%20be%20harmful.) language, interpreted language(this depends on implementation as compiler are used now)
 
 ## JS engine
 - JS file -> JS engine -> translated to language that machine can understand (binary)
