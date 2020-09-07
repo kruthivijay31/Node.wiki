@@ -50,6 +50,21 @@ If the findUser is called again and again then the compiler replaces the userDat
 - Most Javascript interpreters use dictionary-like objects (hash function based) to store the location of object property values in memory. This structure makes retrieving the value of a property in Javascript more computationally expensive than it would be in a non-dynamic programming language like Java
 - Since the use of dictionaries to find the location of object properties in memory is so inefficient, V8 uses a different method instead: hidden classes. Hidden classes work similarly to the fixed object layouts (classes) used in languages like Java, except they are created at runtime
 
+```
+function math(a,b){
+ this.a = a;
+ this.b = b;
+}
+
+const obj1 = new math(1,2);
+const obj2 = new math(3,4);
+
+obj1.x = 5;
+obj1.y = 6;
+obj2.y = 6;
+obj2.x = 5;
+```
+
 > Optimization takeaways
 
 - Always instantiate your object properties in the same order so that hidden classes, and subsequently optimized code, can be shared.
