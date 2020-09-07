@@ -29,6 +29,24 @@ JS file -> parsed(lexical analysis- breaks the code into tokens) -> create AST(a
 Since the interpreter is quick to start but takes time for execution without optimization and the compiler takes time to start but executes faster, the best of both the worlds were combined to form **JIT compiler**(Just in time)
 > Byte code is not executable hence need an engine e.g. JS or VM e.g. JVM to run this bytecode
 
+### Inline Caching and Hidden Classes
+> Inline Caching
+- inline caching relies upon the observation that repeated calls to the same method tend to occur on the same type of object.
+```
+const findUser = (user) => `${user.firstName}, ${user.lastName};
+
+let userData = {
+ "firstName": "Kruthi",
+ "lastName": "V"
+}
+console.log(findUser(userData));
+```
+### Avoid
+- with
+- delete
+- eval
+- arguments
+- for in
 
 ## Var, Let, Const
 - Can't use **let** and **const** before initialization
