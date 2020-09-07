@@ -29,9 +29,11 @@ JS file -> parsed(lexical analysis- breaks the code into tokens) -> create AST(a
 Since the interpreter is quick to start but takes time for execution without optimization and the compiler takes time to start but executes faster, the best of both the worlds were combined to form **JIT compiler**(Just in time)
 > Byte code is not executable hence need an engine e.g. JS or VM e.g. JVM to run this bytecode
 
-### Inline Caching and Hidden Classes
+### [Inline Caching and Hidden Classes](https://richardartoul.github.io/jekyll/update/2015/04/26/hidden-classes.html)
+
 > Inline Caching
-- inline caching relies upon the observation that repeated calls to the same method tend to occur on the same type of object.
+
+- Inline caching relies upon the observation that repeated calls to the same method tend to occur on the same type of object.
 ```
 const findUser = (user) => `${user.firstName}, ${user.lastName};
 
@@ -41,7 +43,20 @@ let userData = {
 }
 console.log(findUser(userData));
 ```
-### Avoid
+If the findUser is called again and again then the compiler replaces the userData with the data i.e. Kruthi, V instead of looking up for userData object every single time findUser is called.
+
+> Hidden Classes
+
+- Most Javascript interpreters use dictionary-like objects (hash function based) to store the location of object property values in memory. This structure makes retrieving the value of a property in Javascript more computationally expensive than it would be in a non-dynamic programming language like Java
+- Since the use of dictionaries to find the location of object properties in memory is so inefficient, V8 uses a different method instead: hidden classes. Hidden classes work similarly to the fixed object layouts (classes) used in languages like Java, except they are created at runtime
+
+> Optimization takeaways
+
+- Always instantiate your object properties in the same order so that hidden classes, and subsequently optimized code, can be shared.
+- Adding properties to an object after instantiation will force a hidden class change and slow down any methods that were optimized for the previously hidden class. Instead, assign all of an object’s properties in its constructor.
+- Code that executes the same method repeatedly will run faster than code that executes many different methods only once (due to inline caching).
+
+### [Optimization](https://github.com/petkaantonov/bluebird/wiki/Optimization-killers) 
 - with
 - delete
 - eval
