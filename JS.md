@@ -1,5 +1,8 @@
 # JS
 - Dynamic, OO, [single-threaded](https://dev.to/steelvoltage/if-javascript-is-single-threaded-how-is-it-asynchronous-56gd#:~:text=Javascript%20is%20a%20single%20threaded,times%20that%20can%20be%20harmful.) language, interpreted language(this depends on implementation as compiler are used now)
+- Single-threaded (synchronous) - only one set of instructions executed at a time. one call stack, one function is pushed and popped at a time. 
+- The issue with synchronous - long-running tasks blocks the I/O. e.g. alert
+- Since JavaScript is single-threaded, it has only one stack and one heap per process. Hence, if any other program wants to execute something, it has to wait until the previous program is completely executed. This thread is commonly known as the main thread or main execution thread.
 
 ## JS engine
 - JS file -> JS engine -> translated to language that machine can understand (binary)
@@ -7,7 +10,6 @@
 - V8 by google (2008)
 - SpiderMonkey by Brendan Eich used by firefox today is the first JS engine.
 - ECMAScript is the governing body of JS, JS engines need to conform to the standards defined by ECMAScript
-
 ### V8 Engine Working
 
 ```
@@ -18,16 +20,78 @@ JS file -> parsed(lexical analysis- breaks the code into tokens) -> create AST(a
 ```
 > [AST explorer](https://astexplorer.net/)
 - **Interpreter** 
-  - Translate and read the file line by line on the fly (bytecode)
+  - Translate and read the file line by line on the fly
   - Quick (no need of compilation), natural fit (JS file from the server -> browser (client) and execute JS right away for a user to interact)
-  - JS was used by browsers initially but this has a con i.e. it can be very slow when the same code is executed again and again in a loop 
+  - JS was used by browsers initially but this has a con i.e. it can be very slow when the same code is executed again and again line by line. 
 
 - **Compiler** 
-  - pre-translates ahead of time to language that can be understood by the machine (machine code) e.g. babel - Javascript compiler that takes your modern JS code and returns browser compatible JS (older JS code). Typescript - is a superset of Javascript that compiles down to Javascript.
+  - pre-translates ahead of time to language that can be understood by the machine (bytecode) and execute e.g. babel - Javascript compiler that takes your modern JS code and returns browser compatible JS (older JS code). Typescript - is a superset of Javascript that compiles down to Javascript.
   - The compiler may start slow due to translation but this helps with the issue that the interpreter has when the compiler compiles the repetitive code it replaces the code with the actual expected value and this is called optimization.
 
 Since the interpreter is quick to start but takes time for execution without optimization and the compiler takes time to start but executes faster, the best of both the worlds were combined to form **JIT compiler**(Just in time)
 > Byte code is not executable hence need an engine e.g. JS or VM e.g. JVM to run this bytecode
+
+## JS runtime
+- JS engine is part of the equation where the web browser is working in the background while the JS synchronous code is running. 
+- Consists of the call stack, memory heap, web API, event loop, call back queue(message queue, or task queue.) 
+- browsers come with JS engine + JS runtime 
+- [Web API](https://developer.mozilla.org/en-US/docs/Web/API)
+  - Apps send an HTTP request, listen to dom events, delay execution (setTimeout/setInterval), caching, DB storage on the browser.
+  - window object in browser console will show all the web APIs that are available e.g. fetch (function to make HTTP calls), indexedDB is DB we can use on the browser, setTimeout, setInterval are provided by the browser.
+  - The browser under the hood uses low-level languages such as c++ to execute these operations and these APIs are called web APIs which are async.
+  - **Call back queue** - Once the web API completes execution e.g. setTimeout, data is put into the callback queue with a callback function, and the **event loop** keeps checking for call stack to get empty to push the call back function to stack for execution.
+
+```
+console.log("1");
+setTimeout(() => {console.log("2")}, 1000);
+console.log("3");
+```
+```
+output: 1, 3, 2
+```
+```
+callstack -> web API -> call back queue -> callstack
+```
+- Async - Run in the background and returns data once it's done. we have to provide a callback function. The responsibility of a callback function is to execute some JavaScript code in the main Javascript thread once Web API is done with its work.
+- [Event Loop](https://youtu.be/8aGhZQkoFbQ), [loupe](http://latentflip.com/loupe/?code=ZnVuY3Rpb24gcHJpbnRIZWxsbygpIHsNCiAgICBjb25zb2xlLmxvZygnSGVsbG8gZnJvbSBiYXonKTsNCn0NCg0KZnVuY3Rpb24gYmF6KCkgew0KICAgIHNldFRpbWVvdXQocHJpbnRIZWxsbywgMzAwMCk7DQp9DQoNCmZ1bmN0aW9uIGJhcigpIHsNCiAgICBiYXooKTsNCn0NCg0KZnVuY3Rpb24gZm9vKCkgew0KICAgIGJhcigpOw0KfQ0KDQpmb28oKTs%3D!!!PGJ1dHRvbj5DbGljayBtZSE8L2J1dHRvbj4%3D)
+- Node.js is a JS runtime built on the chromes v8 engine. Before node.js JS runtime as part of the browser not standalone.
+
+### Memory Heap and Call Stack
+- Part of JS runtime
+- Memory heap - A place to store and write the info e.g. variables, objects, etc. Memory allocation. 
+- Call stack - run and keep track of line by line execution. Where the code in its execution. FILO. Stores function and variables as the code execute.
+  - Each entry in the stack is called a stack frame
+```
+const num = 10; // allocate memory for num and assign the value 10
+const str = "Kruthi"; // allocate memory for str and assign the value "Kruthi"
+
+const obj = {
+ "firstName": "Kruthi";
+ "lastName": "V";
+} // allocate memory for obj and assign the property values
+
+// Call stack check on browser console using debugger
+function calculate() {
+ const sumTotal = 5+4;
+ return sub(sumTotal);
+}
+
+function sub(num){
+ return num - 2;
+}
+
+calculate();
+```
+> Stack overflow: e.g. stack overflows when the stack is overflowing e.g recursion function (calling function by itself).
+
+> Garbage collection - Mark and sweep algorithm. From root mark/interlink objects and sweep the once that are not connected
+
+> [Memory leak](https://developers.soundcloud.com/blog/garbage-collection-in-redux-applications)
+
+- Infinite loop and pushing data to array causes memory leak as data is filling up the memory space
+- Global variables can cause a memory leak
+- Event listeners - add listeners and never remove them.
+- [setInterval](https://developer.mozilla.org/en-US/docs/Web/API/WindowOrWorkerGlobalScope/setInterval) - the objects inside the setInterval is never collected by the garbage collectors, we need to call clearInterval(ID)
 
 ### [Inline Caching and Hidden Classes](https://richardartoul.github.io/jekyll/update/2015/04/26/hidden-classes.html)
 
@@ -71,12 +135,19 @@ obj2.x = 5;
 - Adding properties to an object after instantiation will force a hidden class change and slow down any methods that were optimized for the previously hidden class. Instead, assign all of an object’s properties in its constructor.
 - Code that executes the same method repeatedly will run faster than code that executes many different methods only once (due to inline caching).
 
-### [Optimization](https://github.com/petkaantonov/bluebird/wiki/Optimization-killers) 
+### [Optimization](https://github.com/petkaantonov/bluebird/wiki/Optimization-killers) - Avoid
 - with
 - delete
 - eval
 - arguments
 - for in
+
+### [WebAssembly](https://webassembly.org/)
+- Standard binary executable format 
+- Browsers don't have a format that is agreed upon for directly using machine code instead of all the JS engine process. WebAssembly can be that game-changer for the fastest compilation.
+
+## JS expressions
+- Every JavaScript expression has a result, but some expressions, such as the console.log function, return an empty result called undefined.
 
 ## Var, Let, Const
 - Can't use **let** and **const** before initialization
@@ -103,3 +174,6 @@ const add = () => 1 + 1;
 ## Objects
 - Group data 
 
+# Resource
+- [JS - Stanford](https://web.stanford.edu/class/cs98si/)
+- [How JS works in browser and node](https://medium.com/jspoint/how-javascript-works-in-browser-and-node-ab7d0d09ac2f#:~:text=js%20uses%20Google's%20V8%20engine,similar%20fashion%20as%20the%20browser.)
