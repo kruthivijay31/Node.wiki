@@ -39,7 +39,7 @@ Since the interpreter is quick to start but takes time for execution without opt
   - window object in browser console will show all the web APIs that are available e.g. fetch (function to make HTTP calls), indexedDB is DB we can use on the browser, setTimeout, setInterval are provided by the browser.
   - The browser under the hood uses low-level languages such as c++ to execute these operations and these APIs are called web APIs which are async.
   - **Call back queue** - Once the web API completes execution e.g. setTimeout, data is put into the callback queue with a callback function, and the **event loop** keeps checking for call stack to get empty to push the call back function to stack for execution.
-
+  - [Event Loop](https://youtu.be/8aGhZQkoFbQ), [loupe](http://latentflip.com/loupe/?code=ZnVuY3Rpb24gcHJpbnRIZWxsbygpIHsNCiAgICBjb25zb2xlLmxvZygnSGVsbG8gZnJvbSBiYXonKTsNCn0NCg0KZnVuY3Rpb24gYmF6KCkgew0KICAgIHNldFRpbWVvdXQocHJpbnRIZWxsbywgMzAwMCk7DQp9DQoNCmZ1bmN0aW9uIGJhcigpIHsNCiAgICBiYXooKTsNCn0NCg0KZnVuY3Rpb24gZm9vKCkgew0KICAgIGJhcigpOw0KfQ0KDQpmb28oKTs%3D!!!PGJ1dHRvbj5DbGljayBtZSE8L2J1dHRvbj4%3D)
 ```
 console.log("1");
 setTimeout(() => {console.log("2")}, 1000);
@@ -52,8 +52,6 @@ output: 1, 3, 2
 callstack -> web API -> call back queue -> callstack
 ```
 - Async - Run in the background and returns data once it's done. we have to provide a callback function. The responsibility of a callback function is to execute some JavaScript code in the main Javascript thread once Web API is done with its work.
-- [Event Loop](https://youtu.be/8aGhZQkoFbQ), [loupe](http://latentflip.com/loupe/?code=ZnVuY3Rpb24gcHJpbnRIZWxsbygpIHsNCiAgICBjb25zb2xlLmxvZygnSGVsbG8gZnJvbSBiYXonKTsNCn0NCg0KZnVuY3Rpb24gYmF6KCkgew0KICAgIHNldFRpbWVvdXQocHJpbnRIZWxsbywgMzAwMCk7DQp9DQoNCmZ1bmN0aW9uIGJhcigpIHsNCiAgICBiYXooKTsNCn0NCg0KZnVuY3Rpb24gZm9vKCkgew0KICAgIGJhcigpOw0KfQ0KDQpmb28oKTs%3D!!!PGJ1dHRvbj5DbGljayBtZSE8L2J1dHRvbj4%3D)
-- Node.js is a JS runtime built on the chromes v8 engine. Before node.js JS runtime as part of the browser not standalone.
 
 ### Memory Heap and Call Stack
 - Part of JS runtime
