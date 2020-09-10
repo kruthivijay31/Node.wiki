@@ -32,7 +32,7 @@ Since the interpreter is quick to start but takes time for execution without opt
 
 ## JS runtime
 - JS engine is part of the equation where the web browser is working in the background while the JS synchronous code is running. 
-- Consists of the call stack, memory heap, web API, event loop, call back queue(message queue, or task queue.) 
+- Consists of the JS engine (call stack, memory heap), Web API, event loop, call back queue(message queue, or task queue.) 
 - browsers come with JS engine + JS runtime 
 - [Web API](https://developer.mozilla.org/en-US/docs/Web/API)
   - Apps send an HTTP request, listen to dom events, delay execution (setTimeout/setInterval), caching, DB storage on the browser.
