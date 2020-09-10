@@ -1,6 +1,5 @@
 # JS
 - Dynamic, OO, [single-threaded](https://dev.to/steelvoltage/if-javascript-is-single-threaded-how-is-it-asynchronous-56gd#:~:text=Javascript%20is%20a%20single%20threaded,times%20that%20can%20be%20harmful.) language, interpreted language(this depends on implementation as compiler are used now)
-- Single-threaded (synchronous) - only one set of instructions executed at a time. one call stack, one function is pushed and popped at a time. 
 - The issue with synchronous - long-running tasks blocks the I/O. e.g. alert
 - Since JavaScript is single-threaded, it has only one stack and one heap per process. Hence, if any other program wants to execute something, it has to wait until the previous program is completely executed. This thread is commonly known as the main thread or main execution thread.
 
