@@ -172,6 +172,215 @@ const add = () => 1 + 1;
 ## Objects
 - Group data 
 
+# Execution Context
+- JS creates execution context, where the code is executed
+- it can be created as part of a function or global context
+- global() - global EC is the first one to be pushed on to the stack
+- global EC provides global object(window) and this keyword
+- this === window // true
+- You can add variables and function to the global object - creation phase
+- creation phase has a global object, this and hoisting
+- Execute phase - is where the code is executed
+
+```js
+var a = 6;
+console.log(window.a) // 6
+```
+
+# Lexical Environment
+- Environment where the code exists e.g. global or function this helps the compiler to decide what access what.
+- Every new function has its own environment
+- lexical scope is where the data and functions are defined which determines what they can access.
+- it's not about where the function is called, its about where the function is defined and what all this function can access.
+- Global lexical environment is the first one
+
+## Hoisting
+- move the function and variable declaration to the top of the environment during compilation time
+- hoisting is only for var and function
+- At compile time JS parse through the code and assign memory for var and function
+```js
+/* let var and const example */
+var teddy = 'bear';
+let teddy = 'bear';
+const teddy = 'bear';
+
+console.log(teddy) 
+var - undefined
+let - Uncaught ReferenceError: teddy is not defined
+const - Uncaught ReferenceError: Cannot access 'teddy' before initialization
+
+// Function declaration
+function sing() {
+    console.log('ohh la la la')
+}
+
+// Function expression
+var sing = function() {
+    console.log('ohh la la la')
+}
+
+(function sing() {
+    console.log('ohh la la la')
+}) // Uncaught ReferenceError: sing is not defined
+
+
+console.log(sing()) 
+/* function declaration - ohh la la la
+function expression - Uncaught TypeError: sing is not a function
+*/
+
+/* Example for hoisting */
+/* creation phase => hoisting i.e. one = undefined 
+the second line is ignored as one is already declared
+the first time 1 is assigned and then it is overwritten by 2 hence the output 2
+*/
+
+var one = 1
+var one = 2
+
+console.log(one) // 2
+
+a() // bye
+function a(){
+    console.log("hi");
+}
+
+function a(){
+    console.log("bye");
+}
+/* Example ends */
+
+/* Example begins */
+function bigBrother(){
+    function littleBrother() {
+      return 'it is me!';
+    }
+    return littleBrother();
+    function littleBrother() {
+      return 'no me!';
+    }
+}
+
+bigBrother(); // no me
+/* Example ends */
+
+/* Example begins */
+var favFruit = "mango";
+
+var fruitBlog = function() {
+    console.log("Fav Fruit " + favFruit);
+    var favFruit = "jack fruit"
+    console.log("New Fav Fruit " + favFruit);
+}
+
+fruitBlog();
+/* Fav Fruit undefined
+New Fav Fruit jack fruit
+WHY: Whenever a new execution context is created we go through creation and
+execution phase again.
+Global
+creation phase
+    - favFruit = undefined
+    - fruitBlog = undefined
+execution phase
+    - favFruit = mango
+    - fruitBlog = function()
+    - run fruitBlog
+    - new EC is created for fruitBlog
+    - fruitBlog {
+        creation
+            favFruit = undefined
+        execution
+            log Fav Fruit undefined
+            favFruit = jack fruit
+            log - New Fav Fruit jack fruit 
+    }
+*/
+/* Example ends */
+```
+
+## Hoisting Continued
+- hoisting makes the environment unpredictable hence to avoid its use let or const
+- when you change the 'var' to 'const' technically there is still hoisting happening. 
+- That is why you get a reference error instead of looking at the global favFruit variable. 
+- let and const hoist but you cannot access them before the actual declaration is evaluated at runtime. 
+- So the engine says, "ya there is a favFruit variable here but you can't access it yet"
+
+```js
+// Function invocation/call/execution
+functionName();
+
+/* Function Expression 
+- defined at run time i.e. when you execute the function
+*/
+const country = () => {
+    console.log("India"); 
+}
+
+/* Function declaration
+- defined at compile time
+*/
+function country() {
+    console.log("India");
+}
+
+/* arguments is available when we create execution context for a function 
+- its available only with function and not with () => 
+*/
+
+const country = () => {
+    console.log(arguments); // Uncaught ReferenceError: arguments is not defined
+}
+
+const country = function() {
+    console.log(arguments); //Arguments [callee: ƒ, Symbol(Symbol.iterator): ƒ]
+}
+
+/* why not use arguments and how this affects compiler optimization
+- we can't use array method on the arguments as its {key1: value1, key2: value2}
+- Array.from(arguments) => [value1, value2] or
+- use spread operator ...args - gives the arguments in the form of array
+*/
+
+/* https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/arguments */
+
+function funName(...args) {
+  console.log(args); // [1,2,3]
+  console.log(args[0] + args[1] + args[2]) // 6
+}
+
+funName(1,2,3);
+
+function funName(n1, n2, n3) {
+    const arr = Array.from(arguments)
+    console.log(arr); // [1,2,3]
+    console.log(arr[0] + arr[1] + arr[2]) // 6
+  }
+  
+funName(1,2,3);
+```
+### variable environment or local environment 
+- inside execution context along with this and arguments there is a variable environment
+- this environment stores the variables declared inside the function
+```
+function one() {
+    var isValid = false;
+    two(); // New EC
+}
+
+function two() {
+    var isValid;
+}
+
+var isValid = false;
+one(); // New EC
+
+/* call stack
+two() -> isValid = undefined (local envi)
+one() -> isValid = true (local envi)
+global() -> isValid = false (global envi)
+*/
+```
 # Resource
 - [JS - Stanford](https://web.stanford.edu/class/cs98si/)
 - [How JS works in browser and node](https://medium.com/jspoint/how-javascript-works-in-browser-and-node-ab7d0d09ac2f#:~:text=js%20uses%20Google's%20V8%20engine,similar%20fashion%20as%20the%20browser.)
