@@ -149,6 +149,7 @@ obj2.x = 5;
 ## Var, Let, Const
 - Can't use **let** and **const** before initialization
 - **Const** needs to be initialized and can't be re-assigned
+- Let - block-scoped, can be only declared once, cannot be accessed using global properties global and window
 - Variables declared using **var** are created before any code is executed in a process known as **hoisting**. Their initial value is **undefined**.
 - ES6 - let and const
 
