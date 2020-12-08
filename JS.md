@@ -40,7 +40,7 @@ Since the interpreter is quick to start but takes time for execution without opt
   - The browser under the hood uses low-level languages such as c++ to execute these operations and these APIs are called web APIs which are async.
   - **Call back queue** - Once the web API completes execution e.g. setTimeout, data is put into the callback queue with a callback function, and the **event loop** keeps checking for call stack to get empty to push the call back function to stack for execution.
   - [Event Loop](https://youtu.be/8aGhZQkoFbQ), [loupe](http://latentflip.com/loupe/?code=ZnVuY3Rpb24gcHJpbnRIZWxsbygpIHsNCiAgICBjb25zb2xlLmxvZygnSGVsbG8gZnJvbSBiYXonKTsNCn0NCg0KZnVuY3Rpb24gYmF6KCkgew0KICAgIHNldFRpbWVvdXQocHJpbnRIZWxsbywgMzAwMCk7DQp9DQoNCmZ1bmN0aW9uIGJhcigpIHsNCiAgICBiYXooKTsNCn0NCg0KZnVuY3Rpb24gZm9vKCkgew0KICAgIGJhcigpOw0KfQ0KDQpmb28oKTs%3D!!!PGJ1dHRvbj5DbGljayBtZSE8L2J1dHRvbj4%3D)
-```
+```js
 console.log("1");
 setTimeout(() => {console.log("2")}, 1000);
 console.log("3");
@@ -58,7 +58,7 @@ callstack -> web API -> call back queue -> callstack
 - Memory heap - A place to store and write the info e.g. variables, objects, etc. Memory allocation. 
 - Call stack - run and keep track of line by line execution. Where the code in its execution. FILO. Stores function and variables as the code execute.
   - Each entry in the stack is called a stack frame
-```
+```js
 const num = 10; // allocate memory for num and assign the value 10
 const str = "Kruthi"; // allocate memory for str and assign the value "Kruthi"
 
@@ -95,7 +95,7 @@ calculate();
 > Inline Caching
 
 - Inline caching relies upon the observation that repeated calls to the same method tend to occur on the same type of object.
-```
+```js
 const findUser = (user) => `${user.firstName}, ${user.lastName};
 
 let userData = {
@@ -111,7 +111,7 @@ If the findUser is called again and again then the compiler replaces the userDat
 - Most Javascript interpreters use dictionary-like objects (hash function based) to store the location of object property values in memory. This structure makes retrieving the value of a property in Javascript more computationally expensive than it would be in a non-dynamic programming language like Java
 - Since the use of dictionaries to find the location of object properties in memory is so inefficient, V8 uses a different method instead: hidden classes. Hidden classes work similarly to the fixed object layouts (classes) used in languages like Java, except they are created at runtime
 
-```
+```js
 function math(a,b){
  this.a = a;
  this.b = b;
@@ -156,7 +156,7 @@ obj2.x = 5;
 ## Arrow functions
 - ES6 syntax for functions
 - Short and [this](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/this)
-```
+```js
 const add = (a,b) => { return a + b; };
 const add = (a,b) => a + b;
 const add = a => a + 1;
@@ -362,7 +362,7 @@ funName(1,2,3);
 ### variable environment or local environment 
 - inside execution context along with this and arguments there is a variable environment
 - this environment stores the variables declared inside the function
-```
+```js
 function one() {
     var isValid = false;
     two(); // New EC
