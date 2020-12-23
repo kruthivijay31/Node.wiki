@@ -1148,6 +1148,7 @@ Function.prototype.bind = function (whoIsCallingMe) {
 # Resource
 - [JS - Stanford](https://web.stanford.edu/class/cs98si/)
 - [How JS works in browser and node](https://medium.com/jspoint/how-javascript-works-in-browser-and-node-ab7d0d09ac2f#:~:text=js%20uses%20Google's%20V8%20engine,similar%20fashion%20as%20the%20browser.)
+- [Factory and Module](https://www.theodinproject.com/courses/javascript/lessons/factory-functions-and-the-module-pattern)
 - [Tail call optimization](https://hackernoon.com/es6-tail-call-optimization-43f545d2f68b) ------------ TODO
 - [Trampoline and Tail](https://medium.com/@cukejianya/functional-js-trampolines-tails-88723b4da320) -------- TODO
 - [CheatSheet](https://zerotomastery.io/cheatsheets/javascript-cheatsheet-the-advanced-concepts) ---- TODO
